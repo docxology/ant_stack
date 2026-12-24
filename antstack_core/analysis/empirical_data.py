@@ -72,7 +72,7 @@ class EmpiricalEvidence:
 
     # Validation results
     validation_checks: Dict[str, Optional[bool]]
-    quality_metrics: Dict[str, float]
+    quality_metrics: Dict[str, Optional[float]]
 
     # Provenance
     analysis_parameters: Dict[str, Any]
@@ -124,16 +124,17 @@ class EmpiricalEvidence:
             "n_measurements": len(self.raw_measurements[parameter])
         }
 
-    def get_quality_score(self) -> float:
-        """Calculate overall quality score.
+    def get_quality_score(self) -> Optional[float]:
+        """Calculate overall quality score from assessed metrics.
 
         Returns:
-            Quality score between 0.0 and 1.0
+            Quality score between 0.0 and 1.0, or None when no metric was assessed
         """
-        if not self.quality_metrics:
-            return 0.0
+        assessed = [value for value in self.quality_metrics.values() if value is not None]
+        if not assessed:
+            return None
 
-        return sum(self.quality_metrics.values()) / len(self.quality_metrics)
+        return sum(assessed) / len(assessed)
 
     def is_valid(self) -> bool:
         """Check if evidence passes all validation checks.

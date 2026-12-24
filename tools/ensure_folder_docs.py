@@ -68,7 +68,7 @@ DIRECTORIES: dict[str, dict[str, str]] = {
     },
     "complexity_energetics/assets": {
         "role": "Versioned generated image artifacts for the legacy complexity energetics layout.",
-        "commands": "uv run python scripts/complexity_energetics/generate_comprehensive_figures.py --help",
+        "commands": "uv run python scripts/complexity_energetics/generate_comprehensive_analysis.py --help",
     },
     "complexity_energetics/generated_content": {
         "role": "Historical enhanced-model Markdown tables and key numbers; not canonical base-run results.",

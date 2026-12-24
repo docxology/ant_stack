@@ -269,9 +269,9 @@ class VeridicalReporter:
             },
             "quality_assessment": {
                 "overall_quality_score": evidence.get_quality_score(),
-                "data_completeness": evidence.quality_metrics.get("data_completeness", 0.0),
-                "measurement_consistency": evidence.quality_metrics.get("measurement_consistency", 0.0),
-                "statistical_robustness": evidence.quality_metrics.get("statistical_robustness", 0.0)
+                "data_completeness": evidence.quality_metrics.get("data_completeness"),
+                "measurement_consistency": evidence.quality_metrics.get("measurement_consistency"),
+                "statistical_robustness": evidence.quality_metrics.get("statistical_robustness")
             },
             "key_findings": {},
             "reproducibility": {

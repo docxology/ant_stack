@@ -7,7 +7,7 @@ Versioned generated image artifacts for the legacy complexity energetics layout.
 
 ## Local commands
 ```bash
-uv run python scripts/complexity_energetics/generate_comprehensive_figures.py --help
+uv run python scripts/complexity_energetics/generate_comprehensive_analysis.py --help
 ```
 
 ## Notes
