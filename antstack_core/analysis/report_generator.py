@@ -131,7 +131,8 @@ class ReportGenerator:
 
         f.write("\n**Quality Metrics:**\n")
         for metric, value in evidence.quality_metrics.items():
-            f.write(f"- {metric.replace('_', ' ').title()}: {value:.3f}\n")
+            rendered = "unavailable (not assessed)" if value is None else f"{value:.3f}"
+            f.write(f"- {metric.replace('_', ' ').title()}: {rendered}\n")
 
         f.write("\n")
 

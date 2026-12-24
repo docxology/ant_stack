@@ -348,7 +348,7 @@ class StatisticalAnalyzer:
         """
         if not measurements:
             return {
-                "overall_quality": 0.0,
+                "overall_quality": None,
                 "individual_metrics": {},
                 "recommendations": ["Collect measurements"],
                 "uncertainty": {},
@@ -361,7 +361,7 @@ class StatisticalAnalyzer:
                     "reproducibility": None,
                     "data_consistency": False,
                 },
-                "quality_metrics": {"overall_quality": 0.0},
+                "quality_metrics": {"overall_quality": None},
             }
         measurements = {
             name: _finite_values(values) if len(values) else []
@@ -393,14 +393,16 @@ class StatisticalAnalyzer:
             for name, values in measurements.items()
             if values
         }
-        overall_quality = (
-            sum(m["quality_score"] for m in individual_metrics.values()) / len(individual_metrics)
-            if individual_metrics else 0.0
-        )
+        if individual_metrics:
+            overall_quality = sum(m["quality_score"] for m in individual_metrics.values()) / len(individual_metrics)
+            recommendations = [] if overall_quality >= 0.7 else ["Increase sample size or reduce measurement variance"]
+        else:
+            overall_quality = None
+            recommendations = ["Collect measurements"]
         return {
             "overall_quality": overall_quality,
             "individual_metrics": individual_metrics,
-            "recommendations": [] if overall_quality >= 0.7 else ["Increase sample size or reduce measurement variance"],
+            "recommendations": recommendations,
             "uncertainty": uncertainty,
             "statistical_metrics": metrics,
             "confidence_intervals": confidence_intervals,
