@@ -327,7 +327,9 @@ class ReportGenerator:
             f.write(f"- **Total Data Points:** {sum(len(v) for v in evidence.raw_measurements.values())}\n")
             f.write(f"- **Parameters Analyzed:** {len(evidence.raw_measurements)}\n")
             f.write(f"- **Case Studies:** {len(case_studies)}\n")
-            f.write(f"- **Quality Score:** {evidence.get_quality_score():.3f}\n")
+            quality_score = evidence.get_quality_score()
+            quality_text = "unavailable (not assessed)" if quality_score is None else f"{quality_score:.3f}"
+            f.write(f"- **Quality Score:** {quality_text}\n")
             passed = sum(value is True for value in evidence.validation_checks.values())
             unknown = sum(value is None for value in evidence.validation_checks.values())
             f.write(f"- **Validation Checks Passed:** {passed}/{len(evidence.validation_checks)}; unknown/unperformed: {unknown}\n\n")

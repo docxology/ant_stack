@@ -417,6 +417,46 @@ class TestStatisticalAnalysisIntegration(unittest.TestCase):
         self.assertIsInstance(uncertainty, float)
         self.assertGreater(uncertainty, 0)
 
+    def test_quality_metrics_unperformed_robustness_is_unavailable(self):
+        """Unperformed robustness checks are None, not a fabricated zero."""
+        measurements = {"x": [1.0, 2.0, 3.0]}
+        for checks in ({}, {"a": None, "b": None}):
+            metrics = self.analyzer.calculate_quality_metrics(measurements, checks)
+            self.assertIsNone(metrics["statistical_robustness"])
+            expected = (
+                metrics["data_completeness"] * 0.3
+                + metrics["measurement_consistency"] * 0.4
+            ) / 0.7
+            self.assertAlmostEqual(metrics["overall_quality"], expected)
+
+    def test_quality_metrics_partial_checks_use_assessed_weights(self):
+        """Mixed None/boolean checks renormalize over assessed metrics only."""
+        measurements = {"x": [1.0, 2.0, 3.0]}
+        metrics = self.analyzer.calculate_quality_metrics(
+            measurements, {"a": True, "b": None, "c": False}
+        )
+        self.assertAlmostEqual(metrics["statistical_robustness"], 0.5)
+        expected = (
+            metrics["data_completeness"] * 0.3
+            + metrics["measurement_consistency"] * 0.4
+            + 0.5 * 0.3
+        )
+        self.assertAlmostEqual(metrics["overall_quality"], expected)
+
+    def test_quality_metrics_ordinary_checks(self):
+        """Complete check maps use the full weighted combination."""
+        measurements = {"x": [1.0, 2.0, 3.0]}
+        metrics = self.analyzer.calculate_quality_metrics(
+            measurements, {"a": True, "b": True}
+        )
+        self.assertEqual(metrics["statistical_robustness"], 1.0)
+        expected = (
+            metrics["data_completeness"] * 0.3
+            + metrics["measurement_consistency"] * 0.4
+            + 1.0 * 0.3
+        )
+        self.assertAlmostEqual(metrics["overall_quality"], expected)
+
     def test_bootstrap_reproducibility(self):
         """Test bootstrap reproducibility with fixed seed."""
         values = [1.2, 1.5, 1.3, 1.8, 1.4, 1.6, 1.7, 1.9]

@@ -57,6 +57,15 @@ class TestRunner:
             }
         }
 
+        # Components run by default. `ant_stack` is retained as an explicit
+        # selector so an absent legacy component fails loudly instead of
+        # silently passing; it is not part of the documented test layout.
+        self.default_components = [
+            "complexity_energetics",
+            "core_rendering",
+            "antstack_core",
+        ]
+
     def find_test_files(self, component: str) -> List[Path]:
         """Find all test files in a component directory."""
         component_path = self.test_components[component]["path"]
@@ -75,7 +84,11 @@ class TestRunner:
         test_files = self.find_test_files(component)
 
         if not test_files:
-            return 0, f"No test files found for {component}"
+            expected = self.test_components[component]["path"]
+            return 1, (
+                f"No test files found for {component} (expected under {expected}); "
+                "refusing to report PASSED for an empty test component"
+            )
 
         # Build pytest command with system Python
         cmd = [sys.executable, "-m", "pytest"]
@@ -120,7 +133,7 @@ class TestRunner:
                      parallel: bool = False) -> Dict[str, Tuple[int, str]]:
         """Run tests for all specified components."""
         if components is None:
-            components = list(self.test_components.keys())
+            components = list(self.default_components)
 
         results = {}
 

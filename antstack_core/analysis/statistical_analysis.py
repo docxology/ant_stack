@@ -272,8 +272,13 @@ class StatisticalAnalyzer:
 
     def calculate_quality_metrics(self,
                                 measurements: Dict[str, List[float]],
-                                checks: Dict[str, Optional[bool]]) -> Dict[str, float]:
+                                checks: Dict[str, Optional[bool]]) -> Dict[str, Optional[float]]:
         """Calculate quality metrics for the analysis.
+
+        Unperformed robustness checks (an empty or all-``None`` mapping) are
+        reported as ``None`` rather than a fabricated ``0.0``. ``overall_quality``
+        renormalizes the weights over assessed metrics only and is ``None`` when
+        no metric is assessed.
 
         Args:
             measurements: Dictionary of measurement data
@@ -306,21 +311,28 @@ class StatisticalAnalyzer:
             metrics["measurement_consistency"] = 0.5  # Neutral score
 
         # A descriptive check-pass fraction, not an inferential robustness estimate.
+        # When no check was performed the value is unavailable, not a measured zero.
         performed = [value for value in checks.values() if value is not None]
-        metrics["statistical_robustness"] = sum(value is True for value in performed) / len(performed) if performed else 0.0
+        metrics["statistical_robustness"] = (
+            sum(value is True for value in performed) / len(performed) if performed else None
+        )
 
-        # Data quality score (weighted combination)
+        # Data quality score (weighted combination of assessed metrics only)
         weights = {
             "data_completeness": 0.3,
             "measurement_consistency": 0.4,
             "statistical_robustness": 0.3
         }
-
-        quality_score = sum(
-            metrics.get(metric, 0.0) * weight
+        assessed = {
+            metric: metrics[metric]
             for metric, weight in weights.items()
+            if metrics.get(metric) is not None
+        }
+        total_weight = sum(weights[metric] for metric in assessed)
+        metrics["overall_quality"] = (
+            sum(value * weights[metric] for metric, value in assessed.items()) / total_weight
+            if total_weight > 0 else None
         )
-        metrics["overall_quality"] = quality_score
 
         return metrics
 
