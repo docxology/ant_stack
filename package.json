@@ -26,5 +26,9 @@
   "devDependencies": {
     "@mermaid-js/mermaid-cli": "12.2.0",
     "puppeteer": "25.16.0"
+  },
+  "overrides": {
+    "dompurify": "^3.5.2",
+    "ws": "^8.23.4"
   }
 }

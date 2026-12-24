@@ -30,6 +30,15 @@ from pathlib import Path
 import pytest
 import yaml
 
+
+def _ordinary_temp_dir() -> str:
+    """Create a temporary directory with no symlinked ancestors.
+
+    macOS exposes its temporary root through ``/var``, which is a symlink, while
+    publication path guards intentionally reject any symlinked ancestor.
+    """
+    return tempfile.mkdtemp(dir=os.path.realpath(tempfile.gettempdir()))
+
 # Add the new core package to the path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
@@ -54,7 +63,7 @@ class TestCoreAnalysis(unittest.TestCase):
             self.skipTest("Core modules not available")
             
         self.coeffs = EnergyCoefficients()
-        self.temp_dir = tempfile.mkdtemp()
+        self.temp_dir = _ordinary_temp_dir()
         
     def tearDown(self):
         """Clean up test fixtures."""
@@ -190,7 +199,7 @@ class TestCoreFigures(unittest.TestCase):
         if not CORE_AVAILABLE:
             self.skipTest("Core modules not available")
             
-        self.temp_dir = tempfile.mkdtemp()
+        self.temp_dir = _ordinary_temp_dir()
     
     def tearDown(self):
         """Clean up test fixtures."""
@@ -279,7 +288,7 @@ class TestIntegrationWorkflow(unittest.TestCase):
         if not CORE_AVAILABLE:
             self.skipTest("Core modules not available")
             
-        self.temp_dir = tempfile.mkdtemp()
+        self.temp_dir = _ordinary_temp_dir()
         self.coeffs = EnergyCoefficients()
         
     def tearDown(self):

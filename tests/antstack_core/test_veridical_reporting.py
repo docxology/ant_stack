@@ -580,6 +580,15 @@ class TestHonestEvidenceReporting(unittest.TestCase):
                 self.assertIsNone(exported["statistical_metrics"]["x_std"])
                 self.assertNotIn("x_95ci", exported["confidence_intervals"])
 
+    def test_unavailable_quality_metrics_render_without_crashing(self):
+        from dataclasses import replace
+        evidence = self.reporter.generate_empirical_evidence({}, {})
+        evidence = replace(evidence, quality_metrics={"data_completeness": 1.0, "statistical_robustness": None})
+        path = self.reporter.generate_comprehensive_report(evidence, [], {})
+        text = path.read_text()
+        self.assertIn("- Data Completeness: 1.000", text)
+        self.assertIn("- Statistical Robustness: unavailable (not assessed)", text)
+
     def test_actual_method_metadata_and_source_provenance(self):
         from antstack_core.analysis.statistical_analysis import StatisticalAnalyzer
         import platform

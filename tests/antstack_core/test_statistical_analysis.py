@@ -285,8 +285,10 @@ class TestStatisticalAnalysisFunctions(unittest.TestCase):
         quality_analysis = analyze_measurement_quality(empty_measurements)
 
         self.assertIsInstance(quality_analysis, dict)
-        # Should handle empty case gracefully
+        # Should handle the empty case without reporting an assessed score.
         self.assertIn('overall_quality', quality_analysis)
+        self.assertIsNone(quality_analysis['overall_quality'])
+        self.assertIsNone(quality_analysis['quality_metrics']['overall_quality'])
 
     def test_analyze_measurement_quality_single_measurement(self):
         """Test analyze_measurement_quality with single measurement per group."""
