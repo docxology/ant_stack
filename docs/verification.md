@@ -1,4 +1,4 @@
-# Verification — compliance-ant_stack
+# Verification — ant_stack
 
 Run these checks from a clean checkout:
 

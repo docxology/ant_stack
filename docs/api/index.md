@@ -1,4 +1,4 @@
-# API index — compliance-ant_stack
+# API index — ant_stack
 
 Generated-by-hand starting point; refine with the repository's real public API.
 

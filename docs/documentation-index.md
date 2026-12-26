@@ -1,4 +1,4 @@
-# Documentation index — compliance-ant_stack
+# Documentation index — ant_stack
 
 | Document | Purpose |
 | --- | --- |
