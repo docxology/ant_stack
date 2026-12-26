@@ -5,6 +5,7 @@ description = "Modular scientific publication and analysis framework for Ant Sta
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
+license-files = ["LICENSE"]
 authors = [
   { name = "Daniel Ari Friedman", email = "daniel@activeinference.institute" }
 ]
@@ -31,6 +32,11 @@ dev = [
   "pytest-xdist>=3.5",
   "ruff>=0.5",
 ]
+
+[project.urls]
+Repository = "https://github.com/docxology/ant_stack"
+Issues = "https://github.com/docxology/ant_stack/issues"
+Documentation = "https://github.com/docxology/ant_stack/tree/main/docs"
 
 [project.scripts]
 antstack-build = "antstack_core.cli.build:main"
