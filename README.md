@@ -66,3 +66,7 @@ Base workload models and the separate enhanced models are different model famili
 - [Architecture contract](docs/architecture.md)
 - [External ant-data integration](docs/external_ant_data_integration.md)
 - [Release history](RELEASE_NOTES.md)
+
+## License and citation
+
+Released under the MIT License (`LICENSE`). Cite via [`CITATION.cff`](CITATION.cff); see also [`RELEASE_NOTES.md`](RELEASE_NOTES.md) and [`CHANGELOG.md`](CHANGELOG.md). Cite the repository and version 3.0.1.
