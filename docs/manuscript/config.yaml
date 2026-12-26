@@ -34,3 +34,6 @@ front_matter:
     - ant_stack/Resources.md
     - ant_stack/Appendices.md
     - ant_stack/Glossary.md
+
+files:
+  - 00_standard_overview.md
