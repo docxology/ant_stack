@@ -1,5 +1,14 @@
 # Ant Stack Release Notes
 
+## 2026.12.30 (planned)
+
+Development versions now follow the
+[calendar version policy](docs/guides/versioning-and-releases.md).
+The package version changes without dependency upgrades. Existing PDF
+exports, producer receipts and tags remain tied to their original versions.
+The [historical run index](outputs/README.md#historical-runs) identifies the
+two archived runs, their known manifest differences and the newer reports.
+
 ## 3.0.1 — Complete Contact Reporting and Version-Bound Packaging
 
 Source version: **3.0.1**. A commit, CI result, tag and published repository release remain separate observations; verify the remote state rather than inferring publication from this heading.

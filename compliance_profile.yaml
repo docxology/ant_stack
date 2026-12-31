@@ -46,12 +46,15 @@ manuscript:
   render_manifest: output/manuscript/render_manifest.json
 
 versioning:
-  scheme: semver-or-calver
+  scheme: calver
   sources:
     - pyproject.toml
     - CITATION.cff
     - CHANGELOG.md
-    - src/<package>/__init__.py
+    - antstack_core/__init__.py
+    - package.json
+    - codemeta.json
+    - docs/manuscript/config.yaml
 
 api_docs:
   directory: docs/api

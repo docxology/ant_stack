@@ -1,6 +1,6 @@
 # Overview
 
-**The Ant Stack** (version 3.0.1): analytical workload/energy models and scientific-publication tooling packaged as `antstack_core`. The Body–Brain–Mind architecture is a proposal; the package does not implement an ant dynamics solver, validated neural circuit, active-inference decision engine, or calibrated hardware-energy model.
+**The Ant Stack** (development version 2026.12.30): analytical workload/energy models and scientific-publication tooling packaged as `antstack_core`. The Body–Brain–Mind architecture is a proposal; the package does not implement an ant dynamics solver, validated neural circuit, active-inference decision engine, or calibrated hardware-energy model.
 
 This static overview is the section listed under `files:` in `config.yaml` for the docxology public-repository standard check. The repository configures three separate tokenized papers, each with its own ordered paper configuration:
 

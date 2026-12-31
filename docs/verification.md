@@ -3,15 +3,17 @@
 Run these checks from a clean checkout:
 
 ```bash
-python -m pytest -q
+uv lock --check
+uv run pytest -q tests/antstack_core/test_version_metadata.py
+uv run pytest -q
 ```
 
 | Surface | Verified by |
 | --- | --- |
-| Tests | `python -m pytest -q` |
+| Tests | `uv run pytest -q` |
 | Manuscript sources | files listed in `docs/manuscript/config.yaml` exist, are non-empty, and contain no unresolved placeholders |
 | Documentation | `docs/` pages and local links resolve |
-| Versioning | version `3.0.1` is consistent across metadata files |
+| Versioning | The [metadata tests](../tests/antstack_core/test_version_metadata.py) compare the package, private tooling, lock, citation, CodeMeta, manuscript and changelog. See the [version policy](guides/versioning-and-releases.md). |
 
 ## Expected results
 
