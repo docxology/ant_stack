@@ -2,7 +2,12 @@
 
 ## One installed renderer, explicit caller-owned inputs
 
-`antstack_core.publishing.paper_builder.ModularPaperBuilder` discovers `docs/manuscript/<name>/paper_config.yaml` and supports legacy caller-owned `papers/<name>/paper_config.yaml`. The `antstack-build` console command works from an installed wheel; it reads caller-owned manuscript/configuration files and does not import this repository's `scripts/` directory or require pytest at runtime. `tools/render_pdf.sh` only launches the same implementation.
+`antstack_core.publishing.paper_builder.ModularPaperBuilder` looks for a configuration file in either location.
+
+- Current projects use `docs/manuscript/<name>/paper_config.yaml`.
+- Legacy caller-owned projects can use `papers/<name>/paper_config.yaml`.
+
+The `antstack-build` console command works from an installed wheel; it reads caller-owned manuscript/configuration files and does not import this repository's `scripts/` directory or require pytest at runtime. `tools/render_pdf.sh` only launches the same implementation.
 
 The builder uses `content.files` in its listed order, not alphabetical order. Names must stay inside the paper directory. The output is one PDF basename in the project root. Analysis, when enabled, uses the explicitly supported installed CE runner and a fresh artifact root before projecting current generated content.
 
