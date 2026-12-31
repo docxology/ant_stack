@@ -1,6 +1,6 @@
 # Ant Stack
 
-Analytical workload/energy models and scientific-publication tooling, packaged as `antstack_core` (3.0.1). The Body–Brain–Mind architecture is a proposal: the package does **not** implement an ant dynamics solver, validated neural circuit, active-inference decision engine, or calibrated hardware-energy model.
+Analytical workload/energy models and scientific-publication tooling, packaged as `antstack_core` (development version 2026.12.30). The Body–Brain–Mind architecture is a proposal: the package does **not** implement an ant dynamics solver, validated neural circuit, active-inference decision engine, or calibrated hardware-energy model.
 
 ![Ant Stack graphical abstract: proposed AntBody, AntBrain and AntMind design versus the implemented analytical counter models](docs/manuscript/graphical_abstracts/ant_stack_graphical_abstract.png)
 
@@ -39,7 +39,7 @@ A completed canonical run has `manifest.json`, relative artifact paths, SHA-256/
 
 The CE projection consists of `docs/manuscript/complexity_energetics/Generated.md`, produced assets, and `out/`, with an ownership inventory. Use run-all or the configured paper builder to update it coherently. A failed replacement preserves the previous completed generation; owned replacements retain their prior tree in an archive. Do not edit generated numbers by hand.
 
-The default run-all config copies the existing PDF as `historical_paper`; `build_pdf: false` does **not** compile a fresh manuscript. `build_pdf: true` creates a generated analytical-results report, not the complete manuscript. Full configured papers are built by `antstack-build`. Retained v2 PDFs, `outputs/example-run/`, `outputs/test-run/`, and top-level `complexity_energetics/` are historical comparison material unless a fresh source-bound receipt explicitly identifies them.
+The default run-all config copies the existing PDF as `historical_paper`; `build_pdf: false` does **not** compile a fresh manuscript. `build_pdf: true` creates a generated analytical-results report, not the complete manuscript. Full configured papers are built by `antstack-build`. Retained v2 PDFs, the [two archived runs](outputs/README.md#historical-runs), and top-level `complexity_energetics/` are historical comparison material unless a fresh source-bound receipt explicitly identifies them.
 
 The reviewed 3.0 publication set is identified by [manuscript provenance](papers/manuscripts.provenance.json): [architecture](1_ant_stack.pdf), [complexity–energetics](2_complexity_energetics.pdf) and [documentation](1_ant_stack_documentation.pdf). The [qualified CI capsule](outputs/ci-42548062547-1/manifest.json) and [native replay capsule](outputs/release-v3-0-0-20261109/manifest.json) preserve their own producing sources; neither turns copied historical papers or analytical estimates into empirical validation.
 
@@ -60,6 +60,11 @@ Base workload models and the separate enhanced models are different model famili
 
 ## Validate, inspect, then release
 
+Run the offline archive test with
+`uv run --locked pytest -q tests/antstack_core/test_run_archives.py`.
+It checks both archive checksums, every stored path, its mode and its contents
+without unpacking files into the checkout.
+
 [Validation and receipts](docs/validation.md) lists the native gates and records what was actually exercised. [Public API contracts](docs/public_api_contracts.md) describes breaking 3.0.0 behavior; [PDF rendering](docs/PDF_RENDERING_GUIDE.md) distinguishes readiness from a readable render. [Contributing](CONTRIBUTING.md) covers source ownership and release discipline. The private Node package has no registry-publishing workflow.
 
 - [Documentation index](docs/README.md)
@@ -69,4 +74,4 @@ Base workload models and the separate enhanced models are different model famili
 
 ## License and citation
 
-Released under the MIT License (`LICENSE`). Cite via [`CITATION.cff`](CITATION.cff); see also [`RELEASE_NOTES.md`](RELEASE_NOTES.md) and [`CHANGELOG.md`](CHANGELOG.md). Cite the repository and version 3.0.1.
+Released under the MIT License (`LICENSE`). Cite via [`CITATION.cff`](CITATION.cff); see also [`RELEASE_NOTES.md`](RELEASE_NOTES.md) and [`CHANGELOG.md`](CHANGELOG.md). Cite the version you used. See the [development version policy](docs/guides/versioning-and-releases.md).

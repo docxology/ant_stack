@@ -1,11 +1,12 @@
 # Getting started
 
-Analytical workload/energy models and scientific-publication tooling, packaged as antstackcore (3.0.1). The Body–Brain–Mind architecture is a proposal: the package does not implement an ant dynamics solver, validated neural circuit, active-inference decision engine, or calibrated
+These checks apply to the 2026.12.30 development version of `antstack_core`.
+See the [project overview](../../README.md) for scope and limitations.
 
 ## Run the local checks
 
 ```bash
-python -m pytest -q
+uv run pytest -q
 ```
 
 Inspect [../verification.md](../verification.md) for what each check proves and

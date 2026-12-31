@@ -1,6 +1,6 @@
 {
   "name": "ant-stack",
-  "version": "3.0.1",
+  "version": "2026.12.30",
   "description": "Mermaid and workflow helpers for the Ant Stack scientific publication system.",
   "private": true,
   "scripts": {

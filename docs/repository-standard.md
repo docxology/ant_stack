@@ -10,6 +10,13 @@ implement the machine-checkable subset.
 Requirement words: **MUST** = required (checker failure if absent),
 **SHOULD** = recommended (checker warning if absent).
 
+## Applying the version rule to Ant Stack
+
+For a [planned development version](guides/versioning-and-releases.md), the
+first numbered changelog heading identifies the proposed version. Keep the
+last published heading and date unchanged. The importable package lives
+in `antstack_core/` and the private Node package supplies tooling.
+
 ## 1. Scope
 
 - Applies to every public `docxology/*` repository, including template
