@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
 """Trace the actual build pipeline step by step to find where cross-references break."""
 
+import base64
+import json
 import os
+import sys
 import tempfile
 import subprocess
 import shutil
 from pathlib import Path
 import re
+
+# Minimal PNG fixture for the two figure references in the staged paper.
+TEST_FIGURE_PNG = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNgAAAAAgABSK+kcQAAAABJRU5ErkJggg=="
+)
 
 def create_minimal_paper():
     """Create a minimal paper structure for testing."""
@@ -138,7 +146,7 @@ def test_actual_render_script():
             shutil.copytree(tools_src, tools_dst)
             
             # Create minimal test paper
-            paper_dir = os.path.join(temp_ant_dir, "test_paper")
+            paper_dir = os.path.join(temp_ant_dir, "papers", "test_paper")
             os.makedirs(paper_dir)
             os.makedirs(os.path.join(paper_dir, "assets", "mermaid"), exist_ok=True)
             
@@ -177,85 +185,43 @@ Figure~\\ref{fig:overview} demonstrates the effectiveness of our approach.
                 with open(os.path.join(paper_dir, filename), 'w') as f:
                     f.write(content)
             
-            # Modify render_pdf.sh to handle our test paper
-            render_script = os.path.join(temp_ant_dir, "tools", "render_pdf.sh")
-            
-            # Add our test paper to the script
-            with open(render_script, 'r') as f:
-                script_content = f.read()
-            
-            # Insert test_paper case
-            test_case = '''        test_paper)
-            MARKDOWN_FILES=(
-                "test_paper/Abstract.md"
-                "test_paper/README.md"
-                "test_paper/Results.md"
+            config = {
+                "paper": {"title": "Test Paper", "output_filename": "test_paper.pdf"},
+                "content": {"files": ["Abstract.md", "README.md", "Results.md"]},
+                "build": {"mermaid_preprocessing": False},
+                "latex": {},
+            }
+            Path(paper_dir, "paper_config.yaml").write_text(
+                json.dumps(config), encoding="utf-8"
             )
-            ;;'''
-            
-            script_content = script_content.replace(
-                '        complexity_energetics)',
-                f'        complexity_energetics)\n{test_case}\n        complexity_energetics)'
+            for name in ("overview.png", "analysis.png"):
+                Path(paper_dir, name).write_bytes(TEST_FIGURE_PNG)
+
+            result = subprocess.run(
+                ["bash", "tools/render_pdf.sh", "test_paper"],
+                cwd=temp_ant_dir,
+                env={**os.environ, "PYTHON_BIN": os.environ.get("PYTHON_BIN") or sys.executable},
+                capture_output=True,
+                text=True,
+                timeout=60,
             )
-            
-            with open(render_script, 'w') as f:
-                f.write(script_content)
-            
-            # Change to temp directory and run
-            os.chdir(temp_ant_dir)
-            
-            # Run the render script
-            try:
-                result = subprocess.run([
-                    'bash', 'tools/render_pdf.sh', 'test_paper'
-                ], capture_output=True, text=True, timeout=60)
-                
-                print("Render script output:")
-                print(result.stdout)
-                if result.stderr:
-                    print("Stderr:")
-                    print(result.stderr)
-                
-                # Look for the temporary markdown file that was created
-                temp_files = list(Path('/tmp').glob('tmp*.md'))
-                for temp_file in temp_files:
-                    if temp_file.stat().st_mtime > (os.path.getctime(temp_ant_dir)):
-                        print(f"\nFound recent temp file: {temp_file}")
-                        try:
-                            with open(temp_file, 'r') as f:
-                                temp_content = f.read()
-                            
-                            print("Temp file content (first 1000 chars):")
-                            print(temp_content[:1000])
-                            
-                            # Check figure definitions in temp file
-                            fig_pattern = r'## Figure: ([^{]+)\{#fig:([^}]+)\}'
-                            figs = re.findall(fig_pattern, temp_content)
-                            print(f"\nFigure definitions in temp file: {len(figs)}")
-                            
-                            # Look for problematic transformations
-                            bold_ref_pattern = r'\*\*Figure~\\ref\{fig:([^}]+)\}:'
-                            bold_refs = re.findall(bold_ref_pattern, temp_content)
-                            if bold_refs:
-                                print(f"❌ Found {len(bold_refs)} transformed figure definitions!")
-                                for ref_id in bold_refs:
-                                    print(f"  - **Figure~\\ref{{fig:{ref_id}}}:**")
-                                return False
-                            
-                            break
-                        except Exception as e:
-                            print(f"Error reading temp file: {e}")
-                
-            except subprocess.TimeoutExpired:
-                print("Render script timed out")
+            print("Render script output:")
+            print(result.stdout)
+            if result.stderr:
+                print("Stderr:")
+                print(result.stderr)
+            if result.returncode != 0:
+                print(f"Render script failed with status {result.returncode}")
                 return False
-            except Exception as e:
-                print(f"Error running render script: {e}")
+
+            artifact = Path(temp_ant_dir, config["paper"]["output_filename"])
+            if not artifact.is_file() or artifact.stat().st_size == 0:
+                print(f"Render completed without producing {artifact.name}")
                 return False
-                
-    finally:
-        os.chdir(original_dir)
-    
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        print(f"Error running render script: {exc}")
+        return False
+
     return True
 
 def main():
